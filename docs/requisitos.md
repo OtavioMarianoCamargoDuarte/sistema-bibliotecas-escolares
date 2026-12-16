@@ -106,3 +106,77 @@ As operações relevantes deverão possuir registros de data, horário e usuári
 ## 4. Observações
 
 Os requisitos deste documento representam uma proposta inicial. As funcionalidades, permissões e regras de negócio deverão ser validadas com os profissionais envolvidos antes da implementação definitiva.
+
+## 5. Regras de cadastro do acervo
+
+### RN01 — Separação entre livros e exemplares
+
+O sistema deverá manter separados o cadastro bibliográfico dos livros e o controle de suas unidades físicas.
+
+### RN02 — Cadastro de novos títulos
+
+O profissional da biblioteca poderá cadastrar um novo título, informando seus dados bibliográficos e, opcionalmente, a quantidade inicial de exemplares.
+
+### RN03 — Inclusão de exemplares
+
+O sistema deverá permitir adicionar novos exemplares a títulos já cadastrados, sem duplicar suas informações bibliográficas.
+
+### RN04 — Identificação individual
+
+Cada exemplar deverá possuir um código único de identificação dentro da biblioteca, permitindo seu controle individual.
+
+### RN05 — Rastreabilidade
+
+Os exemplares deverão manter seu histórico de empréstimos, devoluções e alterações de situação.
+
+## 6. Regras de cadastro e gerenciamento de leitores
+
+### RN06 — Identificação dos leitores
+
+Cada leitor deverá possuir um cadastro individual, identificado por uma matrícula ou código escolar único dentro da unidade escolar.
+
+### RN07 — Tipos de leitores
+
+O sistema deverá permitir classificar os leitores como estudantes, professores ou funcionários.
+
+### RN08 — Atualização de turma
+
+O cadastro do estudante deverá ser atualizado quando houver mudança de turma ou ano escolar, preservando sua identificação e seu histórico de movimentações.
+
+### RN09 — Histórico do leitor
+
+O sistema deverá manter o histórico de empréstimos e devoluções associado ao cadastro individual do leitor.
+
+### RN10 — Inativação de leitores
+
+O sistema deverá permitir inativar leitores que não façam mais parte da comunidade escolar, preservando seus registros históricos.
+
+### RN11 — Reativação de leitores
+
+O sistema poderá permitir a reativação de cadastros anteriormente inativados, mediante autorização de usuário com permissão adequada.
+
+## 7. Dados e regras de cadastro dos livros
+
+O cadastro de livros deverá armazenar as informações bibliográficas de cada obra. O sistema deverá permitir o registro de livros mesmo quando algumas informações não estiverem disponíveis.
+
+### 7.1. Campos do cadastro
+
+| Campo | Obrigatório | Descrição |
+| ----- | ----------- | --------- |
+| Título | Sim | Nome da obra |
+| Autor(es) | Sim | Nome do autor ou autores |
+| Editora | Não | Editora responsável pela publicação |
+| Ano de publicação | Não | Ano de publicação da edição |
+| ISBN | Não | Identificador internacional do livro |
+| Categoria/gênero | Não | Classificação da obra |
+| Descrição | Não | Informações complementares sobre o livro |
+
+### 7.2. Regras de cadastro
+
+- O título e o autor deverão ser informados no cadastro.
+- O ISBN será opcional.
+- O sistema deverá permitir cadastrar livros sem ISBN.
+- Quando informado, o ISBN deverá ser armazenado para identificação bibliográfica da obra.
+- O cadastro bibliográfico deverá ser independente da quantidade de exemplares físicos.
+- Um mesmo título poderá possuir vários exemplares vinculados ao seu cadastro.
+- A inclusão de novos exemplares não deverá exigir o preenchimento novamente dos dados bibliográficos.
